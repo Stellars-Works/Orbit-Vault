@@ -44,6 +44,7 @@ impl GoalVaultContract {
         };
         save(&env, &vault);
         env.storage().persistent().set(&NEXT_ID, &next);
+        env.storage().persistent().extend_ttl(&NEXT_ID, 10_000, 100_000);
         id
     }
 
@@ -93,6 +94,8 @@ impl GoalVaultContract {
 
 fn save(env: &Env, vault: &Vault) {
     env.storage().persistent().set(&DataKey::Vault(vault.id), vault);
+    env.storage().persistent().extend_ttl(&DataKey::Vault(vault.id), 10_000, 100_000);
+    env.storage().instance().extend_ttl(10_000, 100_000);
 }
 
 #[cfg(test)]
